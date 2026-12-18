@@ -170,7 +170,7 @@ export default {
 
             { divider: 'Otros' },
             { nombre: 'Pseudoconvocatoria (may 2026)',                           id: '1ZdKU01nN55Yl_nBenBLZs1D7VfU5yjtd' },
-            { nombre: 'Sobre el autoconsumo solar, los bulos y la información', id: '1mzGa8zbIKS11W7xnntF0wIzcI70z3PUI' },
+            { nombre: 'Sobre el autoconsumo solar, los bulos y la información', url: 'media/sobre-autoconsumo-solar-contacto-2025-09-30.pdf' },
           ],
         },
         {
