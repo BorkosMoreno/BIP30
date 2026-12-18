@@ -5,6 +5,8 @@ export default {
       <h2 class="section-title"><i class="bi bi-clipboard2-check-fill"></i>Presupuestos de instalación</h2>
       <div class="detail-callout mb-3"><i class="bi bi-clock-history"></i><p class="mb-0"><strong>Referencias de propuestas anteriores.</strong> Las empresas, precios, ahorros y ayudas que aparecen en esta página proceden de materiales previos y requieren confirmación antes de compararlos o tomar decisiones.</p></div>
 
+      <p class="text-muted mb-3" style="font-size:.84rem">Las tablas reúnen los presupuestos y las cifras transcritas del documento de delegación de voto del 18 de diciembre. La fecha es la indicada en cada presupuesto; si no consta, se marca «No indicada». Usa el enlace de cada fila para abrir su documento fuente. Los importes y ahorros pueden usar bases distintas y deben confirmarse con la empresa.</p>
+
       <!-- Tabs tipo proyecto -->
       <div class="d-flex gap-2 mb-4 flex-wrap">
         <button @click="tipo='vecinos'" class="btn btn-sm fw-bold"
@@ -17,38 +19,6 @@ export default {
           <i class="bi bi-building-fill me-1"></i>Zonas comunes del edificio
           <span class="badge bg-success text-white ms-1">Punto 7 de la junta</span>
         </button>
-        <button @click="tipo='documento'" class="btn btn-sm fw-bold"
-          :class="tipo==='documento' ? 'btn-warning' : 'btn-outline-warning'">
-          <i class="bi bi-file-earmark-spreadsheet me-1"></i>Tabla del documento · 18 dic 2026
-        </button>
-      </div>
-
-      <!-- === TABLA DEL DOCUMENTO DE DELEGACIÓN === -->
-      <div v-if="tipo==='documento'">
-        <div class="detail-callout mb-3"><i class="bi bi-info-circle-fill"></i><p class="mb-0"><strong>Transcripción de la tabla del documento de delegación de voto y comentarios (18 dic 2026).</strong> Se muestran los importes y estimaciones tal como aparecen en el documento; requieren confirmación antes de compararlos o tomar decisiones. Esta tabla usa bases distintas a la comparativa por vecino y no deben mezclarse sus cifras directamente.</p></div>
-        <div class="card-solar">
-          <h5 class="section-title"><i class="bi bi-table"></i>Presupuestos incluidos en el documento</h5>
-          <div class="table-responsive">
-            <table class="table table-hover align-middle" style="min-width:1100px">
-              <thead class="table-light"><tr>
-                <th>Oferta</th><th>Potencia / almacenamiento</th><th>Precio sin IVA</th><th>Precio por kW*</th><th>Ahorro anual</th><th>Amortización (años)</th><th>Ahorro CO₂</th><th>Financiación</th>
-              </tr></thead>
-              <tbody><tr v-for="p in presupuestosDocumento" :key="p.oferta">
-                <td class="fw-semibold">{{ p.oferta }}</td><td>{{ p.potencia }}</td><td>{{ p.precio }}</td><td>{{ p.precioUnitario }}</td><td>{{ p.ahorro }}</td><td>{{ p.amortizacion }}</td><td>{{ p.co2 }}</td><td>{{ p.financiacion }}</td>
-              </tr></tbody>
-            </table>
-          </div>
-          <p class="text-muted mb-3" style="font-size:.82rem">* El encabezado del documento dice «Precio por kW», aunque una de las filas corresponde a almacenamiento en kWh. Se conserva el dato original sin reinterpretar la unidad.</p>
-          <a class="btn btn-outline-primary" href="media/delegacion-voto-y-comentarios-2026-12-18.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Abrir documento fuente</a>
-          <div class="mt-3">
-            <h6 class="fw-bold">Presupuestos completos recibidos</h6>
-            <div class="d-flex flex-wrap gap-2">
-              <a class="btn btn-sm btn-outline-secondary" href="media/repsol-20-7-kwp-2026-04-24.pdf" target="_blank" rel="noopener">REPSOL · 20,7 kWp · 24 abr 2026</a>
-              <a class="btn btn-sm btn-outline-secondary" href="media/besana-43-05-kwp-zonas-comunes-y-baterias-2026-12-11.pdf" target="_blank" rel="noopener">Besana · 43,05 kWp · zonas comunes y baterías</a>
-              <a class="btn btn-sm btn-outline-secondary" href="media/octopus-152-81-kwp-2026-12-11.pdf" target="_blank" rel="noopener">Octopus · 152,81 kWp · 11 dic 2026</a>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- === VECINOS INTERESADOS === -->
@@ -66,23 +36,27 @@ export default {
               <thead class="table-light">
                 <tr>
                   <th>Empresa</th>
+                  <th>Fecha presupuesto</th>
                   <th>Potencia</th>
                   <th>Total c/IVA</th>
                   <th>Por vecino (1 kWp)</th>
                   <th>Ahorro est./año</th>
                   <th>Amortización</th>
                   <th>Modelo</th>
+                  <th>Documento</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="p in presupuestosVecinos" :key="p.empresa">
                   <td class="fw-semibold">{{ p.empresa }}</td>
+                  <td>{{ p.fecha }}</td>
                   <td>{{ p.potencia }}</td>
                   <td>{{ p.total }}</td>
                   <td class="fw-bold">{{ p.porVecino }}</td>
                   <td class="text-success fw-bold">{{ p.ahorro }}</td>
                   <td>{{ p.amortizacion }}</td>
                   <td><span class="badge-tag" :class="p.badge">{{ p.modelo }}</span></td>
+                  <td><a :href="p.documento" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-pdf me-1"></i>Abrir PDF</a></td>
                 </tr>
               </tbody>
             </table>
@@ -138,19 +112,27 @@ export default {
               <thead class="table-light">
                 <tr>
                   <th>Empresa</th>
+                  <th>Fecha presupuesto</th>
                   <th>Potencia ZZCC</th>
                   <th>Coste total</th>
                   <th>Por propietario</th>
                   <th>Ahorro anual comunidad</th>
+                  <th>Amortización</th>
+                  <th>Financiación / notas</th>
+                  <th>Documento</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="p in presupuestosComunes" :key="p.empresa">
                   <td class="fw-semibold">{{ p.empresa }}</td>
+                  <td>{{ p.fecha }}</td>
                   <td>{{ p.potencia }}</td>
                   <td>{{ p.total }}</td>
                   <td class="fw-bold">{{ p.porPropietario }}</td>
                   <td class="text-success fw-bold">{{ p.ahorro }}</td>
+                  <td>{{ p.amortizacion }}</td>
+                  <td>{{ p.financiacion }}</td>
+                  <td><a :href="p.documento" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-pdf me-1"></i>Abrir PDF</a></td>
                 </tr>
               </tbody>
             </table>
@@ -179,27 +161,23 @@ export default {
     return {
       tipo: 'vecinos',
       presupuestosVecinos: [
-        { empresa: 'E4e (Efficiency for Energy)', potencia: '213,70 kWp', total: '233.634 €', porVecino: '1.093 €/kWp', ahorro: '214 €/año', amortizacion: '4,6 años', modelo: 'Pago directo', badge: 'bg-primary text-white' },
-        { empresa: 'CEC Energía y Edificación',   potencia: '147,50 kWp', total: '184.332 €', porVecino: '~1.250 €/kWp', ahorro: '214 €/año', amortizacion: '0 € inicial', modelo: 'Sin desembolso', badge: 'bg-success text-white' },
-        { empresa: 'Alromar (130 kWp)',            potencia: '130 kWp',    total: '93.209 €',  porVecino: '~717 €/kWp',  ahorro: '214 €/año', amortizacion: '5 años', modelo: 'Pago directo', badge: 'bg-info text-dark' },
-        { empresa: 'Alromar (65 kWp)',             potencia: '65 kWp',     total: '48.766 €',  porVecino: '~750 €/kWp',  ahorro: '214 €/año', amortizacion: '6 años', modelo: 'Pago directo', badge: 'bg-info text-dark' },
-        { empresa: 'Besana (50 vecinos)',           potencia: '52,50 kWp',  total: '53.566 €',  porVecino: '~1.071 €/kWp', ahorro: '223 €/año', amortizacion: '3 años',badge: 'bg-warning text-dark', modelo: 'Llave en mano' },
-        { empresa: 'Besana (111 kWp)',              potencia: '111,30 kWp', total: '106.916 €', porVecino: '~1.818 €',     ahorro: '321 €/año', amortizacion: '3 años', badge: 'bg-warning text-dark', modelo: 'Llave en mano' },
-        { empresa: 'Besana (213 kWp)',              potencia: '213,68 kWp', total: '189.516 €', porVecino: '~1.395 €',     ahorro: '286 €/año', amortizacion: '2 años', badge: 'bg-warning text-dark', modelo: 'Llave en mano' },
+        { empresa: 'E4e (Efficiency for Energy)', fecha: 'No indicada', potencia: '213,70 kWp', total: '233.634 €', porVecino: '1.093 €/kWp', ahorro: '214 €/año', amortizacion: '4,6 años', modelo: 'Pago directo', badge: 'bg-primary text-white', documento: 'https://drive.google.com/file/d/1rjkpJLHUo3Mrxg-wib_0cKFVn2sRiECf/view' },
+        { empresa: 'CEC Energía y Edificación', fecha: 'No indicada', potencia: '147,50 kWp', total: '184.332 €', porVecino: '~1.250 €/kWp', ahorro: '46.151 €/año (oferta)', amortizacion: '3,30 años', modelo: 'Sin desembolso inicial', badge: 'bg-success text-white', documento: 'https://drive.google.com/file/d/1WTelF8Jp0-FegBVkgv1yrqLGa7Ge7BqR/view' },
+        { empresa: 'Alromar (130 kWp)', fecha: 'No indicada', potencia: '130 kWp', total: '93.209 €', porVecino: '~717 €/kWp', ahorro: '214 €/año', amortizacion: '5 años', modelo: 'Pago directo', badge: 'bg-info text-dark', documento: 'https://drive.google.com/file/d/1MGE6Wzhz-jEslSOp_eat18N8HIwthPo8/view' },
+        { empresa: 'Alromar (65 kWp)', fecha: 'mar 2026', potencia: '65 kWp', total: '48.766 €', porVecino: '~750 €/kWp', ahorro: '9.508 €/año (oferta)', amortizacion: '5,13 años', modelo: 'Pago directo', badge: 'bg-info text-dark', documento: 'https://drive.google.com/file/d/19S0V7lBE52lDo6GzmZy_KvkWIbHIiXvt/view' },
+        { empresa: 'Besana (50 vecinos)', fecha: 'No indicada', potencia: '52,50 kWp', total: '53.566 €', porVecino: '~1.071 €/kWp', ahorro: '223 €/año', amortizacion: '3 años', modelo: 'Llave en mano', badge: 'bg-warning text-dark', documento: 'https://drive.google.com/file/d/1w9fJi12ufT4l4bEE5pjwOCC871OefRp-/view' },
+        { empresa: 'Besana (111 kWp)', fecha: 'No indicada', potencia: '111,30 kWp', total: '106.916 €', porVecino: '~1.818 €/kWp', ahorro: '321 €/año', amortizacion: '3 años', modelo: 'Llave en mano', badge: 'bg-warning text-dark', documento: 'https://drive.google.com/file/d/1rTg82vpa-6ECykOsDKALSW4WLATxlkRj/view' },
+        { empresa: 'Besana (213 kWp)', fecha: 'No indicada', potencia: '213,68 kWp', total: '189.516 €', porVecino: '~1.395 €/kWp', ahorro: '286 €/año', amortizacion: '2 años', modelo: 'Llave en mano', badge: 'bg-warning text-dark', documento: 'https://drive.google.com/file/d/1hSJ-vmamHOEb6CE7l7GCuiywzbaEfGcM/view' },
+        { empresa: 'Octopus', fecha: '11 dic 2026', potencia: '152,81 kWp', total: '115.255,20 € sin IVA', porVecino: '—', ahorro: '41.902,06 €/año', amortizacion: '2,73 años', modelo: 'Autoconsumo colectivo', badge: 'bg-primary text-white', documento: 'media/octopus-152-81-kwp-2026-12-11.pdf' },
       ],
       presupuestosComunes: [
-        { empresa: 'E4e',    potencia: '14,25 kWp', total: '15.579 €',  porPropietario: '~118 €', ahorro: '~2.977 €/año' },
-        { empresa: 'Besana', potencia: '~15 kWp',   total: '15.161 €',  porPropietario: '121 €',  ahorro: '~2.500 €/año' },
-        { empresa: 'Besana (111 kWp)', potencia: 'incluye ZZCC', total: '16.037 €', porPropietario: '128 €', ahorro: '~2.800 €/año' },
-      ],
-      presupuestosDocumento: [
-        { oferta: 'Octopus · 152 kWp', potencia: '152,8 kWp', precio: '115.255,20 €', precioUnitario: '754,29 €', ahorro: '41.902,06 €', amortizacion: '2,73', co2: '53.030 kg', financiacion: '—' },
-        { oferta: 'REPSOL · 20 kWp', potencia: '20,7 kWp', precio: '15.363,64 €', precioUnitario: '742,20 €', ahorro: '2.678,00 €', amortizacion: '5,74', co2: '—', financiacion: '24 meses sin intereses (774,58 €/mes)' },
-        { oferta: 'Besana · 20 kWp', potencia: '19,95 kWp', precio: '22.550,41 €', precioUnitario: '1.130,35 €', ahorro: '3.931,00 €', amortizacion: '5,74', co2: '—', financiacion: '301,78 €/mes durante 10 años, sin entrada' },
-        { oferta: 'Besana · 43 kWp', potencia: '43,05 kWp', precio: '38.716,53 €', precioUnitario: '899,34 €', ahorro: '7.692,00 €', amortizacion: '5,03', co2: '—', financiacion: '518,14 €/mes durante 10 años, sin entrada' },
-        { oferta: 'Alroman · 65 kWp (así figura en el documento)', potencia: '65 kWp', precio: '48.766,00 €', precioUnitario: '750,25 €', ahorro: '9.508,00 €', amortizacion: '5,13', co2: '—', financiacion: '—' },
-        { oferta: 'CEC · 147 kWp', potencia: '147,4 kWp', precio: '152.340,50 €', precioUnitario: '1.033,52 €', ahorro: '46.151,00 €', amortizacion: '3,30', co2: '56.190 kg', financiacion: '—' },
-        { oferta: 'Besana · baterías 27 kWh', potencia: '27,6 kWh', precio: '27.744,00 €', precioUnitario: '1.005,22 €', ahorro: '1.804,00 €', amortizacion: '15,38', co2: '—', financiacion: '—' },
+        { empresa: 'E4e', fecha: 'No indicada', potencia: '14,25 kWp', total: '15.579 €', porPropietario: '~118 €', ahorro: '~2.977 €/año', amortizacion: '—', financiacion: '—', documento: 'https://drive.google.com/file/d/1rjkpJLHUo3Mrxg-wib_0cKFVn2sRiECf/view' },
+        { empresa: 'Besana', fecha: 'No indicada', potencia: '~15 kWp', total: '15.161 €', porPropietario: '121 €', ahorro: '~2.500 €/año', amortizacion: '—', financiacion: 'Ver documento fuente', documento: 'media/delegacion-voto-y-comentarios-2026-12-18.pdf' },
+        { empresa: 'Besana (111 kWp)', fecha: 'No indicada', potencia: 'incluye ZZCC', total: '16.037 €', porPropietario: '128 €', ahorro: '~2.800 €/año', amortizacion: '—', financiacion: 'Ver documento fuente', documento: 'https://drive.google.com/file/d/1rTg82vpa-6ECykOsDKALSW4WLATxlkRj/view' },
+        { empresa: 'REPSOL', fecha: '24 abr 2026', potencia: '20,7 kWp', total: '18.590 € con IVA', porPropietario: '—', ahorro: '2.678 €/año', amortizacion: '5,74 años', financiacion: '24 meses sin intereses · 774,58 €/mes', documento: 'media/repsol-20-7-kwp-2026-04-24.pdf' },
+        { empresa: 'Besana', fecha: 'No indicada', potencia: '19,95 kWp', total: '22.550,41 € sin IVA', porPropietario: '—', ahorro: '3.931 €/año', amortizacion: '5,74 años', financiacion: '301,78 €/mes durante 10 años', documento: 'media/delegacion-voto-y-comentarios-2026-12-18.pdf' },
+        { empresa: 'Besana · zonas comunes', fecha: '10 dic 2026', potencia: '43,05 kWp', total: '46.847 € con IVA', porPropietario: '375 €', ahorro: '7.692 €/año', amortizacion: '5,03 años', financiacion: '518,14 €/mes durante 10 años', documento: 'media/besana-43-05-kwp-zonas-comunes-y-baterias-2026-12-11.pdf' },
+        { empresa: 'Besana · batería complementaria', fecha: '10 dic 2026', potencia: '27,6 kWh', total: '27.744 € sin IVA', porPropietario: '—', ahorro: '1.804 €/año', amortizacion: '15,38 años', financiacion: 'Opción de almacenamiento', documento: 'media/besana-43-05-kwp-zonas-comunes-y-baterias-2026-12-11.pdf' },
       ],
       consumos: [
         { emoji: '🛗', tipo: 'Ascensores',            desc: 'Mayor consumo de zonas comunes' },
