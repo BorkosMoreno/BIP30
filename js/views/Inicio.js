@@ -75,7 +75,7 @@ export default {
 
       <section class="home-next card-solar">
         <div><span class="eyebrow">INFORMACIÓN DE LA COMUNIDAD</span><h2>Propuestas, juntas y documentos</h2><p>Consulta los antecedentes disponibles y las convocatorias o acuerdos cuando se incorporen.</p></div>
-        <div class="d-flex flex-wrap gap-2"><router-link to="/propuesta" class="btn btn-primary">Propuestas</router-link><router-link to="/juntas" class="btn btn-outline-primary">Juntas</router-link><router-link to="/documentos" class="btn btn-outline-secondary">Documentos</router-link></div>
+        <div class="d-flex flex-wrap gap-2"><router-link to="/presupuestos" class="btn btn-primary">Presupuestos</router-link><router-link to="/juntas" class="btn btn-outline-primary">Juntas</router-link><router-link to="/documentos" class="btn btn-outline-secondary">Documentos</router-link></div>
       </section>
     </div>
   `,
