@@ -17,6 +17,30 @@ export default {
           <i class="bi bi-building-fill me-1"></i>Zonas comunes del edificio
           <span class="badge bg-success text-white ms-1">Punto 7 de la junta</span>
         </button>
+        <button @click="tipo='documento'" class="btn btn-sm fw-bold"
+          :class="tipo==='documento' ? 'btn-warning' : 'btn-outline-warning'">
+          <i class="bi bi-file-earmark-spreadsheet me-1"></i>Tabla del documento · 18 dic 2026
+        </button>
+      </div>
+
+      <!-- === TABLA DEL DOCUMENTO DE DELEGACIÓN === -->
+      <div v-if="tipo==='documento'">
+        <div class="detail-callout mb-3"><i class="bi bi-info-circle-fill"></i><p class="mb-0"><strong>Transcripción de la tabla del documento de delegación de voto y comentarios (18 dic 2026).</strong> Se muestran los importes y estimaciones tal como aparecen en el documento; requieren confirmación antes de compararlos o tomar decisiones. Esta tabla usa bases distintas a la comparativa por vecino y no deben mezclarse sus cifras directamente.</p></div>
+        <div class="card-solar">
+          <h5 class="section-title"><i class="bi bi-table"></i>Presupuestos incluidos en el documento</h5>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle" style="min-width:1100px">
+              <thead class="table-light"><tr>
+                <th>Oferta</th><th>Potencia / almacenamiento</th><th>Precio sin IVA</th><th>Precio por kW*</th><th>Ahorro anual</th><th>Amortización (años)</th><th>Ahorro CO₂</th><th>Financiación</th>
+              </tr></thead>
+              <tbody><tr v-for="p in presupuestosDocumento" :key="p.oferta">
+                <td class="fw-semibold">{{ p.oferta }}</td><td>{{ p.potencia }}</td><td>{{ p.precio }}</td><td>{{ p.precioUnitario }}</td><td>{{ p.ahorro }}</td><td>{{ p.amortizacion }}</td><td>{{ p.co2 }}</td><td>{{ p.financiacion }}</td>
+              </tr></tbody>
+            </table>
+          </div>
+          <p class="text-muted mb-3" style="font-size:.82rem">* El encabezado del documento dice «Precio por kW», aunque una de las filas corresponde a almacenamiento en kWh. Se conserva el dato original sin reinterpretar la unidad.</p>
+          <a class="btn btn-outline-primary" href="media/delegacion-voto-y-comentarios-2026-12-18.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Abrir documento fuente</a>
+        </div>
       </div>
 
       <!-- === VECINOS INTERESADOS === -->
@@ -159,6 +183,15 @@ export default {
         { empresa: 'E4e',    potencia: '14,25 kWp', total: '15.579 €',  porPropietario: '~118 €', ahorro: '~2.977 €/año' },
         { empresa: 'Besana', potencia: '~15 kWp',   total: '15.161 €',  porPropietario: '121 €',  ahorro: '~2.500 €/año' },
         { empresa: 'Besana (111 kWp)', potencia: 'incluye ZZCC', total: '16.037 €', porPropietario: '128 €', ahorro: '~2.800 €/año' },
+      ],
+      presupuestosDocumento: [
+        { oferta: 'Octopus · 152 kWp', potencia: '152,8 kWp', precio: '115.255,20 €', precioUnitario: '754,29 €', ahorro: '41.902,06 €', amortizacion: '2,75', co2: '53.030 kg', financiacion: '—' },
+        { oferta: 'REPSOL · 20 kWp', potencia: '20,7 kWp', precio: '15.363,64 €', precioUnitario: '742,20 €', ahorro: '2.678,00 €', amortizacion: '5,74', co2: '—', financiacion: '24 meses sin intereses (774,58 €/mes)' },
+        { oferta: 'Besana · 20 kWp', potencia: '19,95 kWp', precio: '22.550,41 €', precioUnitario: '1.130,35 €', ahorro: '3.931,00 €', amortizacion: '5,74', co2: '—', financiacion: '301,78 €/mes durante 10 años, sin entrada' },
+        { oferta: 'Besana · 43 kWp', potencia: '43,05 kWp', precio: '38.716,53 €', precioUnitario: '899,34 €', ahorro: '7.692,00 €', amortizacion: '5,03', co2: '—', financiacion: '518,14 €/mes durante 10 años, sin entrada' },
+        { oferta: 'Alroman · 65 kWp (así figura en el documento)', potencia: '65 kWp', precio: '48.766,00 €', precioUnitario: '750,25 €', ahorro: '9.508,00 €', amortizacion: '5,13', co2: '—', financiacion: '—' },
+        { oferta: 'CEC · 147 kWp', potencia: '147,4 kWp', precio: '152.340,50 €', precioUnitario: '1.033,52 €', ahorro: '46.151,00 €', amortizacion: '3,30', co2: '56.190 kg', financiacion: '—' },
+        { oferta: 'Besana · baterías 27 kWh', potencia: '27,6 kWh', precio: '27.744,00 €', precioUnitario: '1.005,22 €', ahorro: '1.804,00 €', amortizacion: '15,38', co2: '—', financiacion: '—' },
       ],
       consumos: [
         { emoji: '🛗', tipo: 'Ascensores',            desc: 'Mayor consumo de zonas comunes' },

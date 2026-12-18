@@ -22,6 +22,9 @@ export default {
         <router-link to="/juntas" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-calendar2-event-fill"></i> Juntas y acuerdos</a></router-link>
         <router-link to="/documentos" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-folder2-open"></i> Documentos</a></router-link>
         <router-link to="/videos" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-play-circle-fill"></i> Audiovisuales</a></router-link>
+        <hr class="sidebar-divider" />
+        <p class="sidebar-section">Contacto</p>
+        <a class="nav-item sidebar-email" href="mailto:bip30bip30@gmail.com"><i class="bi bi-envelope-fill"></i><span>bip30bip30@gmail.com</span></a>
         <div class="sidebar-note"><i class="bi bi-info-circle-fill"></i><p>Las cifras y propuestas previas se identifican como estimaciones pendientes de actualización.</p></div>
       </nav>
     </div>
