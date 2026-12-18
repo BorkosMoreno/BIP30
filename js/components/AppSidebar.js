@@ -18,7 +18,7 @@ export default {
         <router-link to="/garantia-cubierta" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-shield-check"></i> Garantía de la cubierta</a></router-link>
         <hr class="sidebar-divider" />
         <p class="sidebar-section">Seguimiento</p>
-        <router-link to="/propuesta" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-clipboard2-check-fill"></i> Propuestas</a></router-link>
+        <router-link to="/propuesta" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-clipboard2-check-fill"></i> Presupuestos</a></router-link>
         <router-link to="/juntas" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-calendar2-event-fill"></i> Juntas y acuerdos</a></router-link>
         <router-link to="/documentos" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-folder2-open"></i> Documentos</a></router-link>
         <router-link to="/videos" custom v-slot="{ isActive, navigate }"><a @click="navigate(); cerrar()" :class="['nav-item', isActive ? 'active' : '']"><i class="bi bi-play-circle-fill"></i> Audiovisuales</a></router-link>

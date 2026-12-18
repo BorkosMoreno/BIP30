@@ -2,7 +2,7 @@ export default {
   name: 'Propuesta',
   template: `
     <div>
-      <h2 class="section-title"><i class="bi bi-clipboard2-check-fill"></i>Propuestas de instalación</h2>
+      <h2 class="section-title"><i class="bi bi-clipboard2-check-fill"></i>Presupuestos de instalación</h2>
       <div class="detail-callout mb-3"><i class="bi bi-clock-history"></i><p class="mb-0"><strong>Referencias de propuestas anteriores.</strong> Las empresas, precios, ahorros y ayudas que aparecen en esta página proceden de materiales previos y requieren confirmación antes de compararlos o tomar decisiones.</p></div>
 
       <!-- Tabs tipo proyecto -->
@@ -40,6 +40,14 @@ export default {
           </div>
           <p class="text-muted mb-3" style="font-size:.82rem">* El encabezado del documento dice «Precio por kW», aunque una de las filas corresponde a almacenamiento en kWh. Se conserva el dato original sin reinterpretar la unidad.</p>
           <a class="btn btn-outline-primary" href="media/delegacion-voto-y-comentarios-2026-12-18.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Abrir documento fuente</a>
+          <div class="mt-3">
+            <h6 class="fw-bold">Presupuestos completos recibidos</h6>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="media/repsol-20-7-kwp-2026-04-24.pdf" target="_blank" rel="noopener">REPSOL · 20,7 kWp · 24 abr 2026</a>
+              <a class="btn btn-sm btn-outline-secondary" href="media/besana-43-05-kwp-zonas-comunes-y-baterias-2026-12-11.pdf" target="_blank" rel="noopener">Besana · 43,05 kWp · zonas comunes y baterías</a>
+              <a class="btn btn-sm btn-outline-secondary" href="media/octopus-152-81-kwp-2026-12-11.pdf" target="_blank" rel="noopener">Octopus · 152,81 kWp · 11 dic 2026</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -185,7 +193,7 @@ export default {
         { empresa: 'Besana (111 kWp)', potencia: 'incluye ZZCC', total: '16.037 €', porPropietario: '128 €', ahorro: '~2.800 €/año' },
       ],
       presupuestosDocumento: [
-        { oferta: 'Octopus · 152 kWp', potencia: '152,8 kWp', precio: '115.255,20 €', precioUnitario: '754,29 €', ahorro: '41.902,06 €', amortizacion: '2,75', co2: '53.030 kg', financiacion: '—' },
+        { oferta: 'Octopus · 152 kWp', potencia: '152,8 kWp', precio: '115.255,20 €', precioUnitario: '754,29 €', ahorro: '41.902,06 €', amortizacion: '2,73', co2: '53.030 kg', financiacion: '—' },
         { oferta: 'REPSOL · 20 kWp', potencia: '20,7 kWp', precio: '15.363,64 €', precioUnitario: '742,20 €', ahorro: '2.678,00 €', amortizacion: '5,74', co2: '—', financiacion: '24 meses sin intereses (774,58 €/mes)' },
         { oferta: 'Besana · 20 kWp', potencia: '19,95 kWp', precio: '22.550,41 €', precioUnitario: '1.130,35 €', ahorro: '3.931,00 €', amortizacion: '5,74', co2: '—', financiacion: '301,78 €/mes durante 10 años, sin entrada' },
         { oferta: 'Besana · 43 kWp', potencia: '43,05 kWp', precio: '38.716,53 €', precioUnitario: '899,34 €', ahorro: '7.692,00 €', amortizacion: '5,03', co2: '—', financiacion: '518,14 €/mes durante 10 años, sin entrada' },
