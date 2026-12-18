@@ -118,6 +118,8 @@ body {
 }
 
 .sidebar-divider { border-color: rgba(255,255,255,.08); margin: .5rem 1.4rem; }
+.sidebar-email { font-size: .82rem; }
+.sidebar-email span { overflow-wrap: anywhere; }
 
 .status-card {
   margin: .75rem 1rem;
@@ -257,6 +259,12 @@ body {
 .sidebar-note { margin: 1.3rem 1rem .5rem; padding: .9rem; border-radius: 10px; background: rgba(255,255,255,.06); color: #9eabc3; font-size: .75rem; display: flex; gap: .55rem; }
 .sidebar-note p { margin: 0; }
 .home-warranty { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.4rem; border: 1px solid #b7dfc2; border-left: 5px solid #2e7d32; border-radius: 14px; margin: 1.25rem 0; background: linear-gradient(105deg,#edf8ef,#fff); }
+.meeting-notice { display: flex; align-items: flex-start; gap: 1rem; padding: 1.4rem; margin: 1.25rem 0 2rem; border: 1px solid #e6b52e; border-left: 6px solid #d99000; border-radius: 14px; background: linear-gradient(110deg,#ffe28a,#fff4cf); box-shadow: 0 3px 14px rgba(125,82,0,.16); }
+.meeting-notice-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 14px; background: #f3bd35; color: #382500; font-size: 1.35rem; }
+.meeting-notice-copy { flex: 1; }
+.meeting-notice-copy .eyebrow { color: #694400; }
+.meeting-notice-copy h2 { color: var(--solar-dark); font-size: clamp(1.2rem,2.4vw,1.55rem); font-weight: 800; margin: .25rem 0 .45rem; }
+.meeting-notice-copy p { color: #4f5f70; font-size: .98rem; line-height: 1.55; margin: 0 0 1rem; }
 .warranty-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 14px; background: #d9efdd; color: #1b5e20; font-size: 1.5rem; }
 .warranty-copy { flex: 1; }
 .warranty-copy .eyebrow { color: #287342; }
@@ -281,6 +289,7 @@ body {
   .home-next .d-flex { width: 100%; }
   .home-warranty { align-items: flex-start; flex-wrap: wrap; }
   .home-warranty .btn { margin-left: 64px; }
+  .meeting-notice { flex-direction: column; }
 }
 
 /* ── Benefit item ─────────────────────────────── */

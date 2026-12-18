@@ -141,6 +141,8 @@ export default {
         {
           emoji: '📋', titulo: 'Documentos de la comunidad',
           docs: [
+            { icono: 'bi-file-earmark-pdf-fill', color: '#1565C0', nombre: 'Delegación de voto y comentarios (18 dic 2026)', desc: 'Para delegar el voto y enviar comentarios si no se puede asistir a la junta', url: 'media/delegacion-voto-y-comentarios-2026-12-18.pdf' },
+            { icono: 'bi-file-earmark-pdf-fill', color: '#1565C0', nombre: 'Petición de junta (17 dic 2026)', desc: 'Solicita celebrar la junta de vecinos en febrero', url: 'media/peticion-junta-2026-12-17.pdf' },
             { icono: 'bi-file-earmark-pdf-fill', color: '#388E3C', nombre: 'FAQ · Preguntas Frecuentes',    desc: 'Respuestas a las dudas más habituales sobre el proyecto',     id: '1xz1LsSzdkb9WJgKBOMoidf6ShI7EOqQD' },
             { icono: 'bi-file-earmark-pdf-fill', color: '#388E3C', nombre: 'Nota a vecinos (abril 2026)',   desc: 'Resumen del estado del proyecto y próximos pasos',            privado: true, id: '' },
             { icono: 'bi-file-earmark-pdf-fill', color: '#388E3C', nombre: 'Recogida de firmas V2',        desc: 'Formulario de consentimiento para la instalación',            privado: true, id: '' },

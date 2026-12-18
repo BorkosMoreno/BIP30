@@ -2,6 +2,18 @@ export default {
   name: 'Inicio',
   template: `
     <div class="home-page">
+      <section class="meeting-notice" aria-labelledby="meeting-notice-title">
+        <div class="meeting-notice-icon"><i class="bi bi-megaphone-fill"></i></div>
+        <div class="meeting-notice-copy">
+          <span class="eyebrow">AVISO A LOS VECINOS · ACTUALIZADO EL 18 DE DICIEMBRE DE 2026</span>
+          <h2 id="meeting-notice-title">Solicitud de junta de vecinos para febrero</h2>
+          <p>Se quiere solicitar una junta para febrero de 2027. Necesitamos que rellenes la solicitud y se la entregues a José Carlos, persona de contacto en el portal L, 4.º derecha. También puedes delegar ya tu voto; consulta el documento sobre delegación de voto y comentarios.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="media/peticion-junta-2026-12-17.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Petición de junta</a>
+            <a class="btn btn-outline-primary" href="media/delegacion-voto-y-comentarios-2026-12-18.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Delegación de voto y comentarios</a>
+          </div>
+        </div>
+      </section>
       <section class="hero-banner home-hero warranty-hero">
         <span class="hero-eyebrow"><i class="bi bi-shield-check me-2"></i>ACLARACIÓN IMPORTANTE · ÚLTIMA JUNTA VECINAL</span>
         <h1>La instalación solar no anula la garantía de 10 años de la cubierta</h1>

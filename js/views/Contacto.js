@@ -4,8 +4,20 @@ export default {
     <div>
       <h2 class="section-title"><i class="bi bi-calendar2-check-fill"></i>Juntas y acuerdos</h2>
 
-      <div class="detail-callout mb-3"><i class="bi bi-archive-fill"></i><p class="mb-0"><strong>Convocatoria histórica · 4 de junio de 2026.</strong> La fecha ya ha pasado. Esta página conserva la información de aquella convocatoria y no anuncia una junta próxima. Añadiremos aquí futuras convocatorias y acuerdos cuando estén disponibles.</p></div>
+      <section class="meeting-notice mb-4" aria-labelledby="next-meeting-title">
+        <div class="meeting-notice-icon"><i class="bi bi-calendar-plus-fill"></i></div>
+        <div class="meeting-notice-copy">
+          <span class="eyebrow">PRÓXIMA JUNTA · FECHA SOLICITADA</span>
+          <h2 id="next-meeting-title">Solicitud de junta para febrero de 2027</h2>
+          <p>Se quiere solicitar una junta para febrero de 2027. Necesitamos que rellenes la solicitud y se la entregues a José Carlos, persona de contacto en el portal L, 4.º derecha. También puedes delegar ya tu voto; consulta el documento sobre delegación de voto y comentarios.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="media/peticion-junta-2026-12-17.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Petición de junta</a>
+            <a class="btn btn-outline-primary" href="media/delegacion-voto-y-comentarios-2026-12-18.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Delegación de voto y comentarios</a>
+          </div>
+        </div>
+      </section>
       <div class="home-warranty mb-4"><div class="warranty-icon"><i class="bi bi-shield-check"></i></div><div class="warranty-copy"><span class="eyebrow">ACLARACIÓN POSTERIOR A LA CONVOCATORIA</span><h2>La instalación solar no anula la garantía de 10 años de la cubierta</h2><p>En la última junta se aclaró que la instaladora responde por los desperfectos que cause y que la garantía sigue cubriendo las zonas no afectadas.</p></div><router-link to="/garantia-cubierta" class="btn btn-success">Leer explicación</router-link></div>
+      <div class="detail-callout mb-3"><i class="bi bi-archive-fill"></i><p class="mb-0"><strong>Antecedente · convocatoria del 4 de junio de 2026.</strong> La fecha ya pasó y se conserva en esta página como parte del historial. Febrero de 2027 es una fecha solicitada, no una convocatoria confirmada.</p></div>
 
       <!-- Banner junta -->
       <div class="hero-banner mb-4">
